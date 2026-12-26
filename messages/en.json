@@ -120,6 +120,8 @@
     "unicodeUplus": "U+XXXX",
     "unicodeHexEntity": "&#xXXXX;",
     "unicodeDecEntity": "&#NNNNN;",
+    "unicodeUtf8": "UTF-8 bytes (hex)",
+    "unicodeAnsi": "ANSI / Windows-1252 bytes (hex)",
     "imagePreview": "Image Preview",
     "jwtPlaceholder": "Paste your JWT token here (xxxxx.yyyyy.zzzzz)",
     "jwtHeader": "Header",

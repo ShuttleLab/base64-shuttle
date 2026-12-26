@@ -11,22 +11,27 @@ const BASE_URL = "https://base64.shuttlelab.org";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const languages = {
+    en: "/tools/unicode-converter",
+    zh: "/zh/tools/unicode-converter",
+    "x-default": "/tools/unicode-converter",
+  };
   if (locale === "zh") {
     return {
-      title: "Unicode 转换器（在线）– 免费 Unicode 字符编码与解码工具",
-      description: "一键把文本转换为 Unicode 码点、HTML 实体和转义序列。免费在线 Unicode 转换器，全程在浏览器中运行。",
+      title: "Unicode 转换器（在线）– 文本转 Unicode、Unicode 转文本与 UTF-8",
+      description: "把文本转换为 Unicode 码点、\\uXXXX 转义、HTML 实体、UTF-8 字节或 ANSI（Windows-1252）字节，也可把 Unicode 解码回可读文本。免费、私密，全程在浏览器中运行。",
       alternates: {
         canonical: `/${locale}/tools/unicode-converter`,
-        languages: { en: "/tools/unicode-converter", "x-default": "/tools/unicode-converter" },
+        languages,
       },
     };
   }
   return {
-    title: "Unicode Converter Online – Free Unicode Character Encoder & Decoder",
-    description: "Convert text to Unicode code points, HTML entities, and escape sequences instantly. Free online Unicode converter that runs entirely in your browser.",
+    title: "Unicode Converter — Text to Unicode, Unicode to Text & UTF-8",
+    description: "Convert text to Unicode code points, escapes, HTML entities, UTF-8 or ANSI bytes — and decode Unicode back to text. Free, private, in your browser.",
     alternates: {
-      canonical: locale === "en" ? "/tools/unicode-converter" : `/${locale}/tools/unicode-converter`,
-      languages: { en: "/tools/unicode-converter", "x-default": "/tools/unicode-converter" },
+      canonical: "/tools/unicode-converter",
+      languages,
     },
   };
 }
@@ -70,7 +75,7 @@ export default async function UnicodeConverterPage({ params }: Props) {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
       { "@type": "ListItem", position: 2, name: "Tools", item: `${BASE_URL}/#tool` },
-      { "@type": "ListItem", position: 3, name: "Unicode Converter Online" },
+      { "@type": "ListItem", position: 3, name: "Unicode Converter — Text to Unicode & Unicode to Text" },
     ],
   };
 
@@ -78,7 +83,7 @@ export default async function UnicodeConverterPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "HowTo",
     name: "How to Convert Text to Unicode Online",
-    description: "Convert text to Unicode code points and escape sequences using a free online converter.",
+    description: "Convert text to Unicode code points, escapes, HTML entities, UTF-8 bytes, or ANSI bytes — and decode Unicode back to text — with a free online converter.",
     step: [
       {
         "@type": "HowToStep",
@@ -94,17 +99,17 @@ export default async function UnicodeConverterPage({ params }: Props) {
       {
         "@type": "HowToStep",
         name: "Select the output format",
-        text: "Choose your desired output format: Unicode code points (U+XXXX), HTML entities (&amp;#XXXX;), JavaScript escape sequences (\\uXXXX), or CSS escapes.",
+        text: "Choose your desired output format: Unicode code points (U+XXXX), JavaScript escape sequences (\\uXXXX), HTML numeric entities (&#xXXXX; or &#NNNN;), UTF-8 bytes (hex), or ANSI / Windows-1252 bytes (hex).",
       },
       {
         "@type": "HowToStep",
-        name: "Click Convert",
-        text: "Press the Convert button to transform each character into its Unicode representation in the selected format.",
+        name: "Click Encode",
+        text: "Press the Encode button to transform each character into its Unicode representation in the selected format. To convert Unicode back to readable text, paste the encoded string and click Decode instead.",
       },
       {
         "@type": "HowToStep",
         name: "Copy the output",
-        text: "Click the Copy button to save the converted string to your clipboard. Paste it into your code, HTML, or any application that needs Unicode escape sequences.",
+        text: "Click the Copy button to save the converted string to your clipboard. Paste it into your code, HTML, UTF-8 or legacy Windows workflow.",
       },
     ],
   };
@@ -161,14 +166,38 @@ export default async function UnicodeConverterPage({ params }: Props) {
           text: "HTML entities are special strings that represent characters in HTML. They start with &amp; and end with a semicolon. Numeric entities like &amp;#8364; represent the euro sign (€) using its Unicode code point. Named entities like &amp;amp; use predefined names for common characters.",
         },
       },
+      {
+        "@type": "Question",
+        name: "How do I convert Unicode to text?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Paste the escaped Unicode into the input box and click Decode. The converter turns JavaScript escapes (\\u4E2D), code points (U+4E2D), HTML numeric entities (&#x4E2D; or &#20013;), and hex byte sequences back into readable characters such as 中.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can I convert UTF-8 bytes to text?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Choose UTF-8 bytes (hex) to encode text as space-separated byte values such as E4 B8 AD, then click Decode to turn UTF-8 hex bytes back into readable text. The tool works with pasted text and hex byte sequences, not arbitrary binary files.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What is ANSI to Unicode conversion?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "ANSI here means Windows-1252, the legacy single-byte encoding used by many Windows applications. Choose ANSI / Windows-1252 bytes (hex) to encode characters such as é as E9, or paste Windows-1252 hex bytes (E9 or \\xE9) and click Decode to convert them to Unicode text. Characters outside the Windows-1252 repertoire, such as Chinese characters or emoji, need UTF-8 instead.",
+        },
+      },
     ],
   };
 
   const techArticleSchema = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    headline: "Unicode Converter Online – Free Unicode Character Encoder & Decoder",
-    description: "A comprehensive guide to Unicode encoding, code points, escape sequences, and how to convert text to various Unicode formats online.",
+    headline: "Unicode Converter — Text to Unicode, Unicode to Text & UTF-8",
+    description: "A practical guide to Unicode code points, escape sequences, UTF-8 bytes, ANSI / Windows-1252 bytes, and converting Unicode back to readable text online.",
     author: {
       "@type": "Organization",
       name: "Base64 Shuttle",
@@ -180,7 +209,7 @@ export default async function UnicodeConverterPage({ params }: Props) {
       url: BASE_URL,
     },
     datePublished: "2025-01-01",
-    dateModified: "2025-06-01",
+    dateModified: "2026-12-26",
     url: `${BASE_URL}/tools/unicode-converter`,
     about: {
       "@type": "Thing",
@@ -196,9 +225,9 @@ export default async function UnicodeConverterPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(techArticleSchema) }} />
 
       <div className="max-w-3xl mx-auto px-4 py-16">
-        <h1 className="text-3xl font-bold tracking-tight mb-4">Unicode Converter Online – Free Character Encoder &amp; Decoder</h1>
+        <h1 className="text-3xl font-bold tracking-tight mb-4">Unicode Converter — Text to Unicode, Unicode to Text &amp; UTF-8</h1>
         <p className="text-lg text-muted-foreground mb-8">
-          Convert any text to Unicode code points, HTML entities, or escape sequences instantly. Base64 Shuttle processes everything in your browser for fast, private results.
+          Convert text to Unicode code points, \uXXXX escapes, HTML entities, UTF-8 bytes, or ANSI (Windows-1252) bytes — and decode Unicode back to readable text. Base64 Shuttle processes everything in your browser for fast, private results.
         </p>
 
         <section className="mb-10">
@@ -224,10 +253,10 @@ export default async function UnicodeConverterPage({ params }: Props) {
               <strong>Enter your text:</strong> Type or paste the text containing the characters you want to convert. The converter accepts any Unicode character, including emojis and symbols.
             </li>
             <li>
-              <strong>Choose the output format:</strong> Select whether you want Unicode code points (U+XXXX), HTML entities (&amp;#XXXX;), JavaScript escapes (\\uXXXX), or another format.
+              <strong>Choose the output format:</strong> Select Unicode code points (U+XXXX), JavaScript escapes (\\uXXXX), HTML numeric entities (&#xXXXX; or &#NNNN;), UTF-8 bytes (hex), or ANSI / Windows-1252 bytes (hex).
             </li>
             <li>
-              <strong>Click Convert:</strong> The tool transforms each character into its Unicode representation in the selected format. The result appears instantly.
+              <strong>Click Encode:</strong> The tool transforms each character into its Unicode representation in the selected format. The result appears instantly. To go the other way — Unicode to text — paste the encoded string and click Decode.
             </li>
             <li>
               <strong>Copy the output:</strong> Click the Copy button to save the converted string. Use it in your source code, HTML documents, or configuration files.
@@ -238,12 +267,12 @@ export default async function UnicodeConverterPage({ params }: Props) {
         <section className="mb-10">
           <h2 className="text-2xl font-semibold mb-4">Key Features</h2>
           <ul className="list-disc pl-6 space-y-2">
-            <li><strong>Multiple output formats:</strong> Convert to Unicode code points, HTML numeric entities, JavaScript escape sequences, CSS escapes, and more.</li>
-            <li><strong>Full Unicode support:</strong> Handles all Unicode planes, including supplementary characters like emojis, historic scripts, and mathematical symbols.</li>
+            <li><strong>Multiple output formats:</strong> Convert to Unicode code points, JavaScript escape sequences, HTML numeric entities, UTF-8 bytes (hex), or ANSI / Windows-1252 bytes (hex).</li>
+            <li><strong>Full Unicode support:</strong> Handles all Unicode planes, including supplementary characters like emojis, historic scripts, and mathematical symbols; JavaScript escapes use proper UTF-16 surrogate pairs.</li>
             <li><strong>Client-side processing:</strong> All conversion happens in your browser. Your text is never sent to any server.</li>
-            <li><strong>Bidirectional conversion:</strong> Convert text to Unicode escapes or paste Unicode escapes to decode them back to readable text.</li>
-            <li><strong>Real-time output:</strong> The converter produces results instantly as you type or paste, with no delay or loading time.</li>
-            <li><strong>UTF-8 byte display:</strong> Optionally view the UTF-8 byte representation of each character alongside its code point.</li>
+            <li><strong>Unicode to text:</strong> Paste \uXXXX escapes, U+XXXX code points, HTML entities, or hex byte sequences and click Decode to get readable text back.</li>
+            <li><strong>UTF-8 bytes:</strong> Encode text as space-separated UTF-8 byte values (for example, é → C3 A9) and decode UTF-8 hex bytes back to text.</li>
+            <li><strong>ANSI / Windows-1252 bytes:</strong> Encode legacy Windows-1252 characters as hex bytes (é → E9) for CSV, legacy Windows, and mojibake debugging. Characters outside the Windows-1252 repertoire, such as Chinese text or emoji, need UTF-8 instead.</li>
             <li><strong>Free and unlimited:</strong> Convert as much text as you want with no usage limits, watermarks, or hidden costs.</li>
           </ul>
         </section>
@@ -279,7 +308,20 @@ export default async function UnicodeConverterPage({ params }: Props) {
             <strong>JavaScript escapes (\\uXXXX):</strong> The \\u prefix followed by four hex digits in JavaScript string literals. For characters above U+FFFF, JavaScript uses surrogate pairs: \\uD83D\\uDE00 for the grinning face emoji.
           </p>
           <p className="mb-4">
-            <strong>CSS escapes (\\XXXX):</strong> CSS uses a backslash followed by the hex code point. For example, \\0041 represents &quot;A&quot;. A space or hex digit terminator is needed after the escape sequence.
+            <strong>UTF-8 bytes (hex):</strong> UTF-8 is the variable-width encoding used by the web. It stores ASCII in one byte and other characters in two to four bytes, so é becomes C3 A9 and 中 becomes E4 B8 AD. Encoding to UTF-8 bytes is useful for checking byte-level output; decoding accepts space-separated hex bytes, \\xNN escapes, or 0xNN bytes (UTF-8 is tried first, then Windows-1252).
+          </p>
+          <p className="mb-4">
+            <strong>ANSI / Windows-1252 bytes (hex):</strong> ANSI in this context means Windows-1252, the single-byte encoding used by many legacy Windows programs. Characters such as é (E9) or € (80) fit in one byte, but characters outside its repertoire — including Chinese, Japanese, Korean, and emoji — cannot be represented. When you decode hex bytes with the ANSI format, the tool shows the Windows-1252 interpretation. If you need text that works across platforms and languages, convert to UTF-8 instead.
+          </p>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-2xl font-semibold mb-4">Unicode to Text and UTF-8: What&apos;s the Difference?</h2>
+          <p className="mb-4">
+            <strong>Unicode</strong> assigns a code point to each character, such as U+4E2D for 中. <strong>Unicode-to-text conversion</strong> means turning an escaped representation — \\u4E2D, U+4E2D, &amp;#x4E2D;, or &amp;#20013; — back into the readable character 中. Paste the escaped string and click <strong>Decode</strong>.
+          </p>
+          <p className="mb-4">
+            <strong>UTF-8</strong> is an encoding of those code points into bytes. The same character 中 is U+4E2D as a code point but E4 B8 AD as UTF-8 bytes. If you have a <strong>UTF-8 converter</strong> task, choose UTF-8 bytes (hex) to encode, then paste the byte values and click Decode to convert them back to text. For legacy Windows data, use the ANSI / Windows-1252 option instead — and switch to UTF-8 whenever the text contains characters ANSI cannot represent.
           </p>
         </section>
 
@@ -320,6 +362,24 @@ export default async function UnicodeConverterPage({ params }: Props) {
               <CardContent className="pt-6">
                 <h3 className="font-semibold mb-2">What are HTML entities?</h3>
                 <p className="text-muted-foreground">HTML entities are special strings that represent characters in HTML. They start with &amp; and end with a semicolon. Numeric entities like &amp;#8364; represent the euro sign (€) using its Unicode code point. Named entities like &amp;amp; use predefined names for common characters.</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <h3 className="font-semibold mb-2">How do I convert Unicode to text?</h3>
+                <p className="text-muted-foreground">Paste the escaped Unicode into the input box and click Decode. The converter turns JavaScript escapes (\\u4E2D), code points (U+4E2D), HTML numeric entities (&amp;#x4E2D; or &amp;#20013;), and hex byte sequences back into readable characters such as 中.</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <h3 className="font-semibold mb-2">Can I convert UTF-8 bytes to text?</h3>
+                <p className="text-muted-foreground">Yes. Choose UTF-8 bytes (hex) to encode text as space-separated byte values such as E4 B8 AD, then click Decode to turn UTF-8 hex bytes back into readable text. The tool works with pasted text and hex byte sequences, not arbitrary binary files.</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <h3 className="font-semibold mb-2">What is ANSI to Unicode conversion?</h3>
+                <p className="text-muted-foreground">ANSI here means Windows-1252, the legacy single-byte encoding used by many Windows applications. Choose ANSI / Windows-1252 bytes (hex) to encode characters such as é as E9, or paste Windows-1252 hex bytes (E9 or \\xE9) and click Decode to convert them to Unicode text. Characters outside the Windows-1252 repertoire, such as Chinese characters or emoji, need UTF-8 instead.</p>
               </CardContent>
             </Card>
           </div>
